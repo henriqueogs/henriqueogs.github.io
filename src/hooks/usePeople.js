@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Person } from '../entities/Person';
 
@@ -19,7 +20,7 @@ export function usePeople() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['people'] }),
   });
 
-  const findPerson = async (id) => Person.find(id);
+  const findPerson = useCallback((id) => Person.find(id), []);
 
   return {
     listQuery,
